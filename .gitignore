@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+data/
+checkpoints/
+wandb/
+.qodo/
+*.bin
+*.pt
+
+LLM_From_Scratch_Guide.md
+NOTES.md

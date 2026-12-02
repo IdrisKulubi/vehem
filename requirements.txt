@@ -1,0 +1,14 @@
+numpy
+tqdm
+wandb
+tiktoken
+tokenizers
+datasets
+regex
+matplotlib
+fastapi
+uvicorn
+datasketch
+warcio
+trafilatura
+# Installed separately (may lack Python 3.13 wheels): torch, fasttext-wheel
