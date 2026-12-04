@@ -43,6 +43,11 @@ class Config:
     max_steps: int = 5000
     eval_every: int = 500
     eval_iters: int = 100
+    # --- experiment switches (Phase 1 "Learn by trying") ---
+    causal: bool = True       # False = remove the causal mask (model can see the future)
+    scale: bool = True        # False = remove the 1/sqrt(head_size) scaling
+    residual: bool = True     # False = remove residual connections (stage >= 5)
+    sdpa: bool = False        # True = use PyTorch's fused attention instead of our hand-written one
 
 
 PRESETS = {
@@ -59,7 +64,7 @@ PRESETS = {
 class Head(nn.Module):
     """One head of causal self-attention, written out by hand."""
 
-    def __init__(self, d_model, head_size, block_size, dropout):
+    def __init__(self, d_model, head_size, block_size, dropout, c: "Config"):
         super().__init__()
         self.query = nn.Linear(d_model, head_size, bias=False)  # "what am I looking for?"
         self.key = nn.Linear(d_model, head_size, bias=False)    # "what do I contain?"
@@ -67,15 +72,29 @@ class Head(nn.Module):
         # Lower-triangular matrix of ones: position t may only look at positions <= t.
         self.register_buffer("tril", torch.tril(torch.ones(block_size, block_size)))
         self.dropout = nn.Dropout(dropout)
+        self.causal, self.scale, self.sdpa = c.causal, c.scale, c.sdpa
+        self.record = False    # plot script sets True to keep the attention weights
+        self.last_wei = None
 
     def forward(self, x):
         B, T, C = x.shape
         q, k, v = self.query(x), self.key(x), self.value(x)          # each (B, T, hs)
+        scale = k.size(-1) ** -0.5 if self.scale else 1.0
+
+        if self.sdpa:
+            # Same maths as below, done by one fused (much faster) PyTorch kernel.
+            return F.scaled_dot_product_attention(
+                q, k, v, is_causal=self.causal, scale=scale,
+                dropout_p=self.dropout.p if self.training else 0.0)
+
         # Affinity of every position with every other position, scaled by 1/sqrt(hs).
-        wei = q @ k.transpose(-2, -1) * k.size(-1) ** -0.5           # (B, T, T)
-        # Hide the future: set scores for later positions to -inf (softmax -> 0).
-        wei = wei.masked_fill(self.tril[:T, :T] == 0, float("-inf"))
+        wei = q @ k.transpose(-2, -1) * scale                         # (B, T, T)
+        if self.causal:
+            # Hide the future: set scores for later positions to -inf (softmax -> 0).
+            wei = wei.masked_fill(self.tril[:T, :T] == 0, float("-inf"))
         wei = F.softmax(wei, dim=-1)                                  # each row sums to 1
+        if self.record:
+            self.last_wei = wei.detach()
         wei = self.dropout(wei)
         return wei @ v                                                # weighted mix of values
 
@@ -83,10 +102,10 @@ class Head(nn.Module):
 class MultiHead(nn.Module):
     """Several heads in parallel, each looking for different things; outputs concatenated."""
 
-    def __init__(self, d_model, n_head, block_size, dropout):
+    def __init__(self, d_model, n_head, block_size, dropout, c: "Config"):
         super().__init__()
         hs = d_model // n_head
-        self.heads = nn.ModuleList([Head(d_model, hs, block_size, dropout) for _ in range(n_head)])
+        self.heads = nn.ModuleList([Head(d_model, hs, block_size, dropout, c) for _ in range(n_head)])
         self.proj = nn.Linear(d_model, d_model)   # mixes the heads' outputs back together
         self.dropout = nn.Dropout(dropout)
 
@@ -117,11 +136,11 @@ class Block(nn.Module):
     def __init__(self, c: Config, stage, dropout):
         super().__init__()
         if stage == 2:
-            self.attn = Head(c.d_model, c.d_model, c.block_size, dropout)  # one big head
+            self.attn = Head(c.d_model, c.d_model, c.block_size, dropout, c)  # one big head
         else:
-            self.attn = MultiHead(c.d_model, c.n_head, c.block_size, dropout)
+            self.attn = MultiHead(c.d_model, c.n_head, c.block_size, dropout, c)
         self.ffwd = FeedForward(c.d_model, dropout) if stage >= 4 else None
-        self.residual = stage >= 5
+        self.residual = stage >= 5 and c.residual
         self.ln1 = nn.LayerNorm(c.d_model) if stage >= 6 else nn.Identity()
         self.ln2 = nn.LayerNorm(c.d_model) if stage >= 6 else nn.Identity()
 
@@ -192,27 +211,58 @@ def main():
     p.add_argument("--preset", default="cpu", choices=PRESETS)
     p.add_argument("--steps", type=int, help="override max_steps")
     p.add_argument("--seed", type=int, default=1337)
+    # experiment switches
+    p.add_argument("--no-causal", action="store_true", help="remove the causal mask")
+    p.add_argument("--no-scale", action="store_true", help="remove 1/sqrt(head_size) scaling")
+    p.add_argument("--no-residual", action="store_true", help="remove residual connections")
+    p.add_argument("--sdpa", action="store_true", help="use F.scaled_dot_product_attention")
+    p.add_argument("--block-size", type=int, help="override context length")
+    p.add_argument("--n-layer", type=int, help="override number of blocks")
     args = p.parse_args()
 
     c = PRESETS[args.preset]
     if args.steps:
         c.max_steps = args.steps
+    if args.block_size:
+        c.block_size = args.block_size
+    if args.n_layer:
+        c.n_layer = args.n_layer
+    c.causal, c.scale = not args.no_causal, not args.no_scale
+    c.residual, c.sdpa = not args.no_residual, args.sdpa
+    # A short name for what was changed vs. the baseline, e.g. "no-causal+sdpa".
+    changes = [n for n, on in [("no-causal", args.no_causal), ("no-scale", args.no_scale),
+                               ("no-residual", args.no_residual), ("sdpa", args.sdpa),
+                               (f"T{c.block_size}", bool(args.block_size)),
+                               (f"L{c.n_layer}", bool(args.n_layer))] if on]
+    variant = "+".join(changes) or "base"
+
     torch.manual_seed(args.seed)
     device = "cuda" if torch.cuda.is_available() else "cpu"
 
     data = CharData()
     model = GPT(data.vocab_size, c, args.stage).to(device)
     n_params = sum(p.numel() for p in model.parameters())
-    print(f"stage {args.stage}: {STAGES[args.stage]}")
+    print(f"stage {args.stage}: {STAGES[args.stage]}   variant: {variant}")
     print(f"preset={args.preset} device={device} params={n_params:,}")
     print(f"config: {asdict(c)}")
+
+    # Best-checkpoint saving: keep the weights from the step with the lowest val loss.
+    os.makedirs("checkpoints", exist_ok=True)
+    ckpt_path = f"checkpoints/phase1_s{args.stage}_{args.preset}_{variant}.pt"
+    best_val, best_step = float("inf"), -1
 
     opt = torch.optim.AdamW(model.parameters(), lr=c.lr)
     t0 = time.time()
     for step in range(c.max_steps + 1):
         if step % c.eval_every == 0 or step == c.max_steps:
             l = estimate_loss(model, data, c, device)
-            print(f"step {step:5d}  train {l['train']:.4f}  val {l['val']:.4f}  ({time.time() - t0:.0f}s)")
+            mark = ""
+            if l["val"] < best_val:
+                best_val, best_step = l["val"], step
+                torch.save({"model": model.state_dict(), "config": asdict(c), "stage": args.stage,
+                            "step": step, "val_loss": best_val}, ckpt_path)
+                mark = "  * best, saved"
+            print(f"step {step:5d}  train {l['train']:.4f}  val {l['val']:.4f}  ({time.time() - t0:.0f}s){mark}")
         if step == c.max_steps:
             break
         x, y = data.get_batch("train", c.batch_size, c.block_size, device)
@@ -222,7 +272,9 @@ def main():
         opt.step()
     secs = time.time() - t0
 
-    print("--- sample ---")
+    # Generate from the BEST weights, not the last ones.
+    model.load_state_dict(torch.load(ckpt_path, map_location=device)["model"])
+    print(f"--- sample (best checkpoint: step {best_step}, val {best_val:.4f}) ---")
     start = torch.zeros((1, 1), dtype=torch.long, device=device)
     print(data.decode(model.generate(start, 400)[0].tolist()))
 
@@ -232,10 +284,15 @@ def main():
     with open(log, "a", newline="") as f:
         w = csv.writer(f)
         if new:
-            w.writerow(["time", "stage", "preset", "params", "steps", "train_loss", "val_loss", "seconds", "device"])
-        w.writerow([time.strftime("%Y-%m-%d %H:%M"), args.stage, args.preset, n_params, c.max_steps,
-                    f"{l['train']:.4f}", f"{l['val']:.4f}", f"{secs:.0f}", device])
-    print(f"logged to {log}")
+            w.writerow(LOG_HEADER)
+        w.writerow([time.strftime("%Y-%m-%d %H:%M"), args.stage, args.preset, variant, n_params,
+                    c.max_steps, f"{l['train']:.4f}", f"{l['val']:.4f}", f"{best_val:.4f}",
+                    best_step, f"{secs:.0f}", device])
+    print(f"logged to {log}   checkpoint: {ckpt_path}")
+
+
+LOG_HEADER = ["time", "stage", "preset", "variant", "params", "steps", "train_loss", "val_loss",
+              "best_val", "best_step", "seconds", "device"]
 
 
 if __name__ == "__main__":
