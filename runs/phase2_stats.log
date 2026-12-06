@@ -1,0 +1,7 @@
+source      files         docs            chars         ~tokens   disk MB
+wikipedia       9      851,000    5,179,405,677   1,233,191,827     1,930
+gutenberg       1        7,968    2,958,254,573     704,346,326     1,124
+cc            150    3,214,534   21,624,407,255   5,148,668,394     9,004
+  (eng)              1,408,250    9,288,308,026   2,211,501,910   <- Common Crawl's own language guess
+TOTAL                                             7,086,206,547
+written to runs/phase2_stats.json

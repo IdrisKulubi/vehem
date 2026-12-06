@@ -6,3 +6,4 @@ time,stage,preset,variant,params,steps,train_loss,val_loss,best_val,best_step,se
 2026-12-04 02:16,5,cpu,base,59969,5000,1.7476,1.9071,,,91,cpu
 2026-12-04 02:19,6,cpu,base,60353,5000,1.7328,1.8948,,,113,cpu
 2026-12-04 02:27,7,cpu,base,209729,5000,1.5667,1.7491,,,326,cpu
+2026-12-05 01:05,7,cpu,no-causal,209729,5000,0.0628,0.0645,0.0645,5000,306,cpu

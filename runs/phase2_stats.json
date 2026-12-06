@@ -1,0 +1,29 @@
+{
+  "wikipedia": {
+    "files": 9,
+    "docs": 851000,
+    "chars": 5179405677,
+    "disk_mb": 1930.0,
+    "short_docs_<200_words": 224338,
+    "est_tokens": 1233191827
+  },
+  "gutenberg": {
+    "files": 1,
+    "docs": 7968,
+    "chars": 2958254573,
+    "disk_mb": 1123.5,
+    "short_docs_<200_words": 13,
+    "est_tokens": 704346326
+  },
+  "cc": {
+    "files": 150,
+    "docs": 3214534,
+    "chars": 21624407255,
+    "disk_mb": 9003.7,
+    "short_docs_<200_words": 715811,
+    "cc_english_docs": 1408250,
+    "cc_english_chars": 9288308026,
+    "est_tokens": 5148668394,
+    "cc_english_est_tokens": 2211501910
+  }
+}
