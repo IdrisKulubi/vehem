@@ -1,0 +1,29 @@
+{
+  "stage": "06_exact_dedup",
+  "seconds": 1686,
+  "sources": {
+    "wikipedia": {
+      "kept": 746670,
+      "dropped": 0,
+      "kept_chars": 5149400498,
+      "dropped_chars": 0,
+      "reasons": {}
+    },
+    "gutenberg": {
+      "kept": 7902,
+      "dropped": 0,
+      "kept_chars": 2926320107,
+      "dropped_chars": 0,
+      "reasons": {}
+    },
+    "cc": {
+      "kept": 699872,
+      "dropped": 29477,
+      "kept_chars": 2812212125,
+      "dropped_chars": 62904916,
+      "reasons": {
+        "exact_dup_of_cc": 29477
+      }
+    }
+  }
+}

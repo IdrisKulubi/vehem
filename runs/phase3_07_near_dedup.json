@@ -1,0 +1,29 @@
+{
+  "stage": "07_near_dedup",
+  "seconds": 704,
+  "sources": {
+    "wikipedia": {
+      "kept": 746670,
+      "dropped": 0,
+      "kept_chars": 5149400498,
+      "dropped_chars": 0,
+      "reasons": {}
+    },
+    "cc": {
+      "kept": 678793,
+      "dropped": 21079,
+      "kept_chars": 2734226685,
+      "dropped_chars": 77985440,
+      "reasons": {
+        "near_dup": 21079
+      }
+    },
+    "gutenberg": {
+      "kept": 7902,
+      "dropped": 0,
+      "kept_chars": 2926320107,
+      "dropped_chars": 0,
+      "reasons": {}
+    }
+  }
+}

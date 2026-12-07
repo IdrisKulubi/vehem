@@ -59,7 +59,7 @@ def _run_file(args):
         os.makedirs(os.path.dirname(p), exist_ok=True)
 
     kept = dropped = kept_chars = dropped_chars = 0
-    reasons = Counter()
+    reasons, counts = Counter(), Counter()
     with gzip.open(in_path, "rt", encoding="utf-8") as fi, \
          gzip.open(keep_path + ".tmp", "wt", encoding="utf-8") as fk, \
          gzip.open(drop_path + ".tmp", "wt", encoding="utf-8") as fd:
@@ -67,6 +67,7 @@ def _run_file(args):
             doc = json.loads(line)
             n = len(doc["text"])
             ok, reason, doc = fn(doc)
+            counts.update(doc.pop("_counts", {}))     # optional per-doc tallies (e.g. PII found)
             if ok:
                 fk.write(json.dumps(doc) + "\n")
                 kept += 1
@@ -80,7 +81,8 @@ def _run_file(args):
     os.replace(keep_path + ".tmp", keep_path)
     os.replace(drop_path + ".tmp", drop_path)
     stats = {"source": source, "file": name, "kept": kept, "dropped": dropped,
-             "kept_chars": kept_chars, "dropped_chars": dropped_chars, "reasons": dict(reasons)}
+             "kept_chars": kept_chars, "dropped_chars": dropped_chars, "reasons": dict(reasons),
+             "counts": dict(counts)}
     json.dump(stats, open(stats_path, "w"))            # written last = "this file is done"
     return stats
 
@@ -90,6 +92,7 @@ def run(stage, fn, inputs, processes=6):
     jobs = [(stage, fn, src, p) for src, p in inputs]
     per_source = defaultdict(lambda: Counter())
     reasons = defaultdict(lambda: Counter())
+    counts = defaultdict(lambda: Counter())
     if processes == 1:
         # Sequential, in the given order: for stages with memory across documents (dedup),
         # where "first copy wins" must mean the same thing every run.
@@ -105,6 +108,7 @@ def run(stage, fn, inputs, processes=6):
             for k in ("kept", "dropped", "kept_chars", "dropped_chars"):
                 per_source[s["source"]][k] += s[k]
             reasons[s["source"]].update(s["reasons"])
+            counts[s["source"]].update(s.get("counts", {}))
             print(f"  [{i}/{len(jobs)}] {s['source']}/{s['file']}: kept {s['kept']:,} "
                   f"dropped {s['dropped']:,}", flush=True)
 
@@ -113,11 +117,14 @@ def run(stage, fn, inputs, processes=6):
     for src, c in per_source.items():
         docs_pct = c["dropped"] / max(1, c["kept"] + c["dropped"])
         chars_pct = c["dropped_chars"] / max(1, c["kept_chars"] + c["dropped_chars"])
-        summary["sources"][src] = {**c, "reasons": dict(reasons[src].most_common())}
+        summary["sources"][src] = {**c, "reasons": dict(reasons[src].most_common()),
+                                   "counts": dict(counts[src].most_common())}
         print(f"{'':>{len(stage) + 2}}{src:<10} {c['kept']:>11,} {c['dropped']:>10,} "
               f"{docs_pct:>7.1%} {chars_pct:>8.1%}")
         for r, n in reasons[src].most_common(8):
             print(f"{'':>{len(stage) + 4}}- {r}: {n:,}")
+        for k, n in counts[src].most_common():
+            print(f"{'':>{len(stage) + 4}}# {k}: {n:,}")
     os.makedirs("runs", exist_ok=True)
     json.dump(summary, open(f"runs/phase3_{stage}.json", "w"), indent=2)
     print(f"({summary['seconds']} s, summary in runs/phase3_{stage}.json)")

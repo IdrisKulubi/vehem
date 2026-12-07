@@ -1,0 +1,26 @@
+{
+  "seed": 0,
+  "shard_tokens": 100000000,
+  "sources": {
+    "cc": {
+      "train_docs": 675400,
+      "train_tokens": 592579926,
+      "val_docs": 3393,
+      "val_tokens": 3018895
+    },
+    "gutenberg": {
+      "train_docs": 7863,
+      "train_tokens": 727877437,
+      "val_docs": 39,
+      "val_tokens": 4127092
+    },
+    "wikipedia": {
+      "train_docs": 742922,
+      "train_tokens": 1168536863,
+      "val_docs": 3748,
+      "val_tokens": 5900698
+    }
+  },
+  "train_tokens": 2488994226,
+  "val_tokens": 13046685
+}

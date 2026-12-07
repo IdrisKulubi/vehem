@@ -1,0 +1,42 @@
+{
+  "stage": "08_pii",
+  "seconds": 1167,
+  "sources": {
+    "wikipedia": {
+      "kept": 746670,
+      "dropped": 0,
+      "kept_chars": 5149395918,
+      "dropped_chars": 0,
+      "reasons": {},
+      "counts": {
+        "phone": 288,
+        "email": 151,
+        "ip": 123
+      }
+    },
+    "cc": {
+      "kept": 678793,
+      "dropped": 0,
+      "kept_chars": 2733398736,
+      "dropped_chars": 0,
+      "reasons": {},
+      "counts": {
+        "phone": 42708,
+        "email": 35317,
+        "ip": 616
+      }
+    },
+    "gutenberg": {
+      "kept": 7902,
+      "dropped": 0,
+      "kept_chars": 2926312766,
+      "dropped_chars": 0,
+      "reasons": {},
+      "counts": {
+        "email": 413,
+        "phone": 361,
+        "ip": 5
+      }
+    }
+  }
+}

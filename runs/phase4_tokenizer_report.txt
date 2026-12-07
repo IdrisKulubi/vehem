@@ -1,0 +1,24 @@
+vocab size: 32,768  (max id 32767 < 65,536: fits uint16)
+reserved ids: {'<|endoftext|>': 0, '<|pad|>': 1, '<|user|>': 2, '<|assistant|>': 3, '<|end|>': 4, '<EMAIL>': 5, '<PHONE>': 6, '<IP>': 7}
+
+characters per token on held-out text (higher = better compression)
+  source       ours  GPT-2  ours/GPT-2
+  wikipedia    4.37   4.51      96.9%
+  gutenberg    3.99   3.75     106.4%
+  cc           4.62   4.59     100.8%
+
+longest tokens: '                                     ' | '                                   ' | '                                  ' | '                                 ' | '                                ' | '--------------------------------' | '                               ' | '                              ' | '                             ' | '                            ' | '                           ' | '                          ' | '                         ' | '                        ' | '                       ' | '                      ' | '                     ' | '                    ' | ' telecommunications' | '                   ' | '                  ' | ' unconstitutional' | '                 ' | ' responsibilities' | ' accomplishments'
+
+checks:
+  'Contact <EMAIL> or <PHONE>.'        7 tokens  ['Contact', 'Ġ', '<EMAIL>', 'Ġor', 'Ġ', '<PHONE>', '.']
+                                         decode -> 'Contact <EMAIL> or <PHONE>.'
+  '127 + 677 = 804'                    9 tokens  ['127', 'Ġ+', 'Ġ', '6', '77', 'Ġ=', 'Ġ', '80', '4']
+                                         decode -> '127 + 677 = 804'
+  ' strawberry'                        2 tokens  ['Ġstraw', 'berry']
+                                         decode -> ' strawberry'
+  'Habari yako, rafiki?'              10 tokens  ['H', 'ab', 'ari', 'Ġy', 'ako', ',', 'Ġra', 'f', 'iki', '?']
+                                         decode -> 'Habari yako, rafiki?'
+  'naïve café 🍓'                       7 tokens  ['na', 'Ã¯', 've', 'ĠcafÃ©', 'ĠðŁ', 'į', 'ĵ']
+                                         decode -> 'naïve café 🍓'
+  'end of doc<|endoftext|>Next doc'    6 tokens  ['end', 'Ġof', 'Ġdoc', '<|endoftext|>', 'Next', 'Ġdoc']
+                                         decode -> 'end of docNext doc'
