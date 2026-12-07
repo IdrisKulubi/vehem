@@ -33,6 +33,11 @@ class GPTConfig:
 CONFIGS = {
     "main": GPTConfig(),
     "tiny": GPTConfig(n_layer=6, n_head=6, d_model=384, block_size=512),
+    # Phase 6.6 scaling study (guide's table; ~params excluding the embedding). Same context
+    # length as "main" so the line through them extrapolates to it fairly.
+    "xs": GPTConfig(n_layer=4, n_head=4, d_model=256),     # ~3.2M non-embedding
+    "s": GPTConfig(n_layer=6, n_head=6, d_model=384),      # ~10.6M
+    "m": GPTConfig(n_layer=8, n_head=8, d_model=512),      # ~25.7M
 }
 
 

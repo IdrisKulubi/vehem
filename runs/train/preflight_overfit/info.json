@@ -1,0 +1,43 @@
+{
+  "config": {
+    "vocab_size": 32768,
+    "block_size": 512,
+    "n_layer": 6,
+    "n_head": 6,
+    "d_model": 384,
+    "dropout": 0.0
+  },
+  "args": {
+    "config": "tiny",
+    "name": "preflight_overfit",
+    "total_batch": 512,
+    "B": 4,
+    "T": 128,
+    "max_lr": 0.001,
+    "min_lr_frac": 0.1,
+    "warmup": 10,
+    "tokens": 2500000000.0,
+    "max_steps": 200,
+    "stop_after": null,
+    "weight_decay": 0.1,
+    "grad_clip": 1.0,
+    "eval_every": 1000,
+    "val_batches": 2,
+    "ckpt_every": 100000,
+    "resume": false,
+    "device": "auto",
+    "dtype": "auto",
+    "compile": "auto",
+    "peak_tflops": null,
+    "seed": 0,
+    "overfit": true
+  },
+  "device": "cpu",
+  "dtype": "fp32",
+  "compile": false,
+  "params": 23204736,
+  "grad_accum": 1,
+  "tokens_per_step": 512,
+  "max_steps": 200,
+  "train_tokens_available": 2488994226
+}

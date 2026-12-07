@@ -213,3 +213,20 @@ Each entry: **The challenge** → **How I solved it** → **What I learned**
 - **The challenge:** Before training I checked whether any HellaSwag benchmark text (which I'll use in Phase 8 to score my model) was in my training data. Three problems came up. The official GitHub repo was blocked (HTTP 451), so I used the author's Hugging Face copy instead. HellaSwag's WikiHow contexts contain markers like `[header]` and `[step]` that real web pages don't have, so without removing them a copied page would never match. And the scan of all 1.43M docs found 9 matches, so I had to decide whether that was contamination.
 - **How I solved it:** I normalized both sides the same way (lowercase, letters and digits only, markers removed) and tested a planted copy before the real run. Then I read all 9 matches instead of trusting the count. Eight were the same Bible verse (1 Peter 3:15), quoted in one HellaSwag answer and in church blogs. One was a "log in with your email and password" phrase, and one was an oven-temperature recipe step. None was a copied HellaSwag page. I kept the docs and flagged the 3 affected examples. In Phase 8 I'll report the score with and without them.
 - **What I learned:** A 13-word overlap shows that two texts share words, not that one copied the other: famous quotes and stock phrases are shared by everyone. I also predicted the wrong source: I expected copies of WikiHow pages, and none showed up. Checking the evaluation side (with and without the flagged examples) turns "I assume it doesn't matter" into a number I can show.
+
+## Phase 6: Training loop and pre-flight checks
+
+### 38. My loader passed its own test but crashed the model
+- **The challenge:** My loader's self-check confirmed that `y` is `x` shifted by one token. But the first real training step crashed inside the loss with "view size is not compatible with input tensor's size and stride". `y = w[:, 1:]` isn't a new array: it's a *view* into the same memory that skips the first element of each row. `targets.view(-1)` can only flatten memory that's one compact block.
+- **How I solved it:** I made both `x` and `y` real compact copies with `np.ascontiguousarray` in the loader, so every batch is safe whatever the model does with it.
+- **What I learned:** A test that checks values can miss problems with memory layout. My loader test only compared numbers; it never fed `y` to the model. The tiny "overfit one batch" run caught it in seconds, which is exactly why the pre-flight checks run on the tiny model before anything expensive.
+
+### 39. Proving that resume really works
+- **The challenge:** The guide's resume check is "the loss curve should continue smoothly". That's a weak test: a resume that forgets Adam's state or the data position can still *look* smooth.
+- **How I solved it:** I saved everything a run depends on (weights, optimizer state, gradient scaler, step counter and the data loader's random-number state). Then I ran the same 40 steps twice: once straight through, once killed at step 19 and resumed. On CPU all 40 losses matched exactly, to four decimals.
+- **What I learned:** Compare against an uninterrupted run, not against "looks fine". If any piece of state were missing, the numbers after step 19 would differ. The loader's RNG state is easy to forget: without it, a resumed run replays batches it has already trained on.
+
+### 40. My speed log counted evaluation as training time
+- **The challenge:** The tokens-per-second log dropped from about 459 to 72–95 at every eval step. Training wasn't slowing down: the step timer started before the validation pass and sample generation.
+- **How I solved it:** I restarted the timer right before the training micro-batches.
+- **What I learned:** A measurement is only as good as what's inside its timer. Throughput and MFU will decide how much the GPU run costs, so the timer must measure only training.
