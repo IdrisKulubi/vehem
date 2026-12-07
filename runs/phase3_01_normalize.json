@@ -1,0 +1,29 @@
+{
+  "stage": "01_normalize",
+  "seconds": 2733,
+  "sources": {
+    "wikipedia": {
+      "kept": 851000,
+      "dropped": 0,
+      "kept_chars": 5177542008,
+      "dropped_chars": 0,
+      "reasons": {}
+    },
+    "cc": {
+      "kept": 3214533,
+      "dropped": 1,
+      "kept_chars": 21617568614,
+      "dropped_chars": 4,
+      "reasons": {
+        "empty": 1
+      }
+    },
+    "gutenberg": {
+      "kept": 7968,
+      "dropped": 0,
+      "kept_chars": 2956989442,
+      "dropped_chars": 0,
+      "reasons": {}
+    }
+  }
+}

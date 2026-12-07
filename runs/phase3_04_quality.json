@@ -1,0 +1,47 @@
+{
+  "stage": "04_quality",
+  "seconds": 948,
+  "sources": {
+    "wikipedia": {
+      "kept": 746670,
+      "dropped": 99552,
+      "kept_chars": 5149400498,
+      "dropped_chars": 14330328,
+      "reasons": {
+        "too_short": 98083,
+        "alpha_words": 1137,
+        "stop_words": 274,
+        "bullets": 21,
+        "word_length": 19,
+        "symbols": 10,
+        "ellipsis": 8
+      }
+    },
+    "cc": {
+      "kept": 841064,
+      "dropped": 292043,
+      "kept_chars": 3433248649,
+      "dropped_chars": 192817039,
+      "reasons": {
+        "too_short": 261873,
+        "alpha_words": 19716,
+        "stop_words": 9315,
+        "word_length": 713,
+        "symbols": 216,
+        "bullets": 156,
+        "too_long": 54
+      }
+    },
+    "gutenberg": {
+      "kept": 7902,
+      "dropped": 42,
+      "kept_chars": 2926320107,
+      "dropped_chars": 8627764,
+      "reasons": {
+        "alpha_words": 37,
+        "too_short": 3,
+        "symbols": 2
+      }
+    }
+  }
+}

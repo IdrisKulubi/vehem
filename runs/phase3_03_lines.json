@@ -1,0 +1,29 @@
+{
+  "stage": "03_lines",
+  "seconds": 1137,
+  "sources": {
+    "wikipedia": {
+      "kept": 846222,
+      "dropped": 0,
+      "kept_chars": 5163730826,
+      "dropped_chars": 0,
+      "reasons": {}
+    },
+    "cc": {
+      "kept": 1133107,
+      "dropped": 174934,
+      "kept_chars": 3626065688,
+      "dropped_chars": 172217627,
+      "reasons": {
+        "no_lines_left": 174934
+      }
+    },
+    "gutenberg": {
+      "kept": 7944,
+      "dropped": 0,
+      "kept_chars": 2934947871,
+      "dropped_chars": 0,
+      "reasons": {}
+    }
+  }
+}

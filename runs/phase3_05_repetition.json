@@ -1,0 +1,31 @@
+{
+  "stage": "05_repetition",
+  "seconds": 715,
+  "sources": {
+    "wikipedia": {
+      "kept": 746670,
+      "dropped": 0,
+      "kept_chars": 5149400498,
+      "dropped_chars": 0,
+      "reasons": {}
+    },
+    "cc": {
+      "kept": 729349,
+      "dropped": 111715,
+      "kept_chars": 2875117041,
+      "dropped_chars": 558131608,
+      "reasons": {
+        "dup_5gram": 67687,
+        "dup_lines": 42997,
+        "top_2gram": 1031
+      }
+    },
+    "gutenberg": {
+      "kept": 7902,
+      "dropped": 0,
+      "kept_chars": 2926320107,
+      "dropped_chars": 0,
+      "reasons": {}
+    }
+  }
+}

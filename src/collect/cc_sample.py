@@ -30,7 +30,8 @@ LABELS = {
 }
 
 
-def sample(n, seed, max_chars):
+def pick_docs(n=50, seed=0):
+    """The labelled pages, full text, in label order (same seed -> same pages every time)."""
     rng = random.Random(seed)
     files = sorted(glob.glob("data/extracted/cc/*.jsonl.gz"))
     picked = rng.sample(files, 5)               # 5 random WET files, n/5 pages from each
@@ -40,6 +41,11 @@ def sample(n, seed, max_chars):
             eng = [d for d in map(json.loads, f) if (d["cc_lang"] or "").startswith("eng")]
         docs += rng.sample(eng, n // 5)
     rng.shuffle(docs)
+    return docs
+
+
+def sample(n, seed, max_chars):
+    docs = pick_docs(n, seed)
 
     os.makedirs(OUT, exist_ok=True)
     with open(f"{OUT}/cc_sample.txt", "w", encoding="utf-8") as f:
