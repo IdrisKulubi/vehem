@@ -1,0 +1,32 @@
+{
+  "ngram": 13,
+  "hellaswag_examples": 10042,
+  "too_short": 4,
+  "target_ngrams": 501025,
+  "sources": {
+    "wikipedia": {
+      "docs": 746670,
+      "words": 853749255,
+      "docs_matched": 1
+    },
+    "cc": {
+      "docs": 678793,
+      "words": 449521626,
+      "docs_matched": 8
+    },
+    "gutenberg": {
+      "docs": 7902,
+      "words": 515250667,
+      "docs_matched": 0
+    }
+  },
+  "docs_matched": 9,
+  "examples_matched": 3,
+  "seconds": 736,
+  "flagged_examples": [
+    6604,
+    18139,
+    42286
+  ],
+  "decision": "keep docs; report HellaSwag on all examples and without flagged_examples"
+}

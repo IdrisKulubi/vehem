@@ -1,0 +1,35 @@
+HellaSwag: 10,042 examples, 501,025 distinct 13-grams, 4 examples too short to check
+  [20/160] 1 docs matched so far (380 s)
+  [40/160] 3 docs matched so far (406 s)
+  [60/160] 3 docs matched so far (427 s)
+  [80/160] 5 docs matched so far (453 s)
+  [100/160] 8 docs matched so far (477 s)
+  [120/160] 8 docs matched so far (499 s)
+  [140/160] 8 docs matched so far (525 s)
+  [160/160] 9 docs matched so far (736 s)
+{
+  "ngram": 13,
+  "hellaswag_examples": 10042,
+  "too_short": 4,
+  "target_ngrams": 501025,
+  "sources": {
+    "wikipedia": {
+      "docs": 746670,
+      "words": 853749255,
+      "docs_matched": 1
+    },
+    "cc": {
+      "docs": 678793,
+      "words": 449521626,
+      "docs_matched": 8
+    },
+    "gutenberg": {
+      "docs": 7902,
+      "words": 515250667,
+      "docs_matched": 0
+    }
+  },
+  "docs_matched": 9,
+  "examples_matched": 3,
+  "seconds": 736
+}

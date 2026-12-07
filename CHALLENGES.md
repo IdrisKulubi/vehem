@@ -194,3 +194,22 @@ Each entry: **The challenge** → **How I solved it** → **What I learned**
 - **The challenge:** All through Phases 2–3 I estimated tokens as characters ÷ 4.2 (2.57B). The real count after encoding is 2,502,040,911.
 - **How I solved it:** Used the real counts from now on (`runs/phase4_shards.json`). Per source the error differs: web text came out lower than estimated (0.59B vs 0.65B), books higher (0.73B vs 0.70B).
 - **What I learned:** Rules of thumb are fine for planning, but the tokenizer decides the real number, and it compresses each kind of text differently.
+
+## Phase 5: Model architecture
+
+### 35. My untrained model's loss wasn't exactly ln(vocab)
+- **The challenge:** The textbook says a fresh model should guess uniformly, so its loss should be ln(32,768) = 10.397. Mine started at 10.540. I had to decide whether that was a bug.
+- **How I solved it:** I worked out the size of the logits instead of guessing. The final RMSNorm rescales every vector to length ~âˆš768 â‰ˆ 27.7, and the tied output weights have std 0.02, so each logit has std about 27.7 Ã— 0.02 â‰ˆ 0.55. Random logits with that spread cost about Â½ Ã— 0.55Â² â‰ˆ 0.15 nats above uniform, predicting 10.551. The measured 10.540 matches.
+- **What I learned:** "Loss â‰ˆ ln V at init" is a sanity check, not an exact law. A small, explainable gap is fine; a big gap (say 15) would mean a broken init. The way to tell them apart is to predict the number before trusting it.
+
+### 36. I almost mislabelled what residual scaling does
+- **The challenge:** I printed the residual stream's size after each of the 12 layers (0.020 â†’ 0.187) and first described it as "stays flat". It doesn't: it grows about 9Ã—. Without a comparison I couldn't tell whether that was good or bad.
+- **How I solved it:** I ran the same check with the residual scaling switched off. The stream then grew to 1.006, 5.4Ã— bigger. So scaling the output layers of each block by (2Â·12)^-0.5 doesn't stop growth, it slows it.
+- **What I learned:** A number on its own says little; I need a baseline to compare it with. Each block adds to the residual stream, so its size grows with depth, and the init scaling keeps that growth in check so deep models start stable.
+
+## Phase 3 (finished before training): Decontamination
+
+### 37. My contamination check found matches, but none of them was a leak
+- **The challenge:** Before training I checked whether any HellaSwag benchmark text (which I'll use in Phase 8 to score my model) was in my training data. Three problems came up. The official GitHub repo was blocked (HTTP 451), so I used the author's Hugging Face copy instead. HellaSwag's WikiHow contexts contain markers like `[header]` and `[step]` that real web pages don't have, so without removing them a copied page would never match. And the scan of all 1.43M docs found 9 matches, so I had to decide whether that was contamination.
+- **How I solved it:** I normalized both sides the same way (lowercase, letters and digits only, markers removed) and tested a planted copy before the real run. Then I read all 9 matches instead of trusting the count. Eight were the same Bible verse (1 Peter 3:15), quoted in one HellaSwag answer and in church blogs. One was a "log in with your email and password" phrase, and one was an oven-temperature recipe step. None was a copied HellaSwag page. I kept the docs and flagged the 3 affected examples. In Phase 8 I'll report the score with and without them.
+- **What I learned:** A 13-word overlap shows that two texts share words, not that one copied the other: famous quotes and stock phrases are shared by everyone. I also predicted the wrong source: I expected copies of WikiHow pages, and none showed up. Checking the evaluation side (with and without the flagged examples) turns "I assume it doesn't matter" into a number I can show.
