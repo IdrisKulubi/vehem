@@ -1,0 +1,1 @@
+{"config": "main", "B": 8, "T": 1024, "dtype": "bf16", "compile": true, "tok_s": 1383, "peak_mem_gb": 13.93, "mfu": 0.0165}

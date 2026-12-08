@@ -96,8 +96,10 @@ def pick_dtype(a, device):
         return a.dtype
     if not device.startswith("cuda"):
         return "fp32"                     # CPU: autocast gives little speed, keep it exact
-    # bf16 needs Ampere (A100/RTX 30xx) or newer; T4/P100 (Kaggle) -> fp16 + loss scaling
-    return "bf16" if torch.cuda.is_bf16_supported() else "fp16"
+    # bf16 needs Ampere (A100/RTX 30xx, compute capability 8) or newer; T4/P100 (Kaggle) -> fp16 +
+    # loss scaling. Don't trust torch.cuda.is_bf16_supported(): it says True on a T4 because PyTorch
+    # can EMULATE bf16 there, and emulated bf16 measured 3x slower than plain fp32 (Kaggle, Phase 6).
+    return "bf16" if torch.cuda.get_device_capability()[0] >= 8 else "fp16"
 
 
 @torch.no_grad()

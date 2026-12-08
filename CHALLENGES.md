@@ -230,3 +230,13 @@ Each entry: **The challenge** → **How I solved it** → **What I learned**
 - **The challenge:** The tokens-per-second log dropped from about 459 to 72–95 at every eval step. Training wasn't slowing down: the step timer started before the validation pass and sample generation.
 - **How I solved it:** I restarted the timer right before the training micro-batches.
 - **What I learned:** A measurement is only as good as what's inside its timer. Throughput and MFU will decide how much the GPU run costs, so the timer must measure only training.
+
+### 41. My GPU run used a number format the GPU can't do natively, and was 3x slower
+- **The challenge:** On Kaggle's T4, the main model trained at only about 1,400 tokens/s in "mixed precision", but at 4,256 tokens/s in plain fp32. Mixed precision is supposed to be the *fast* option. My code chose bf16 because `torch.cuda.is_bf16_supported()` said True. The T4 has no bf16 hardware (it needs compute capability 8, and the T4 is 7.5); PyTorch was emulating bf16 in software.
+- **How I solved it:** I choose the format by compute capability instead: bf16 only on 8.0 or newer (A100, RTX 30xx and later), fp16 with loss scaling on older GPUs like the T4. The fp32 run is what gave it away, because I had benchmarked one change at a time against a baseline.
+- **What I learned:** "Supported" doesn't mean "fast". A library can make something work in software that the hardware can't do. The ablation table caught the bug, because I had a baseline to compare against. The xs and s scaling runs are still usable: their maths really was bf16, just slow.
+
+### 42. Three runs crashed and my results didn't say why
+- **The challenge:** Two benchmark runs and the `m` scaling run stopped early, but `results.zip` only held my JSON logs. The error messages had gone to the notebook screen, not to a file. The pattern (no_compile died after step 0, B=16 before step 0, `m` at B=16 right after its first eval) points to out of memory, but I can't prove it.
+- **How I solved it:** The notebook now saves every run's console output to `runs/train/<name>.out` and zips the results after each stage. `m` now runs at B=8 with twice the gradient accumulation: the same 131,072 tokens per step and the same maths, at half the memory.
+- **What I learned:** Log failures as carefully as successes: a crash with no error text is a guess, not a result. Out of memory often strikes at step 1, not step 0, because AdamW allocates its two state buffers (2 × params) on the first optimizer step. Gradient accumulation trades speed for memory without changing what the model learns.
