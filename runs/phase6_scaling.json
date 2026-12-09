@@ -1,6 +1,15 @@
 {
   "points": [
     {
+      "run": "scale_m",
+      "config": "m",
+      "N": 25698816,
+      "D": 499908608,
+      "C": 77082356002848768,
+      "val_loss": 3.6745,
+      "dtype": "fp16"
+    },
+    {
       "run": "scale_s",
       "config": "s",
       "N": 10621824,
@@ -20,16 +29,16 @@
     }
   ],
   "fit": {
-    "a": 230.32848169510052,
-    "b": 0.10774156868742064,
-    "n_points": 2
+    "a": 143.86098885585696,
+    "b": 0.0946044606432217,
+    "n_points": 3
   },
   "main": {
     "N": 84953856,
     "D": 2500000000.0,
     "C": 1.27430784e+18,
-    "predicted_val_loss": 2.580221467453816,
-    "extrapolation_factor": 79.99509975352777
+    "predicted_val_loss": 2.7867841129726134,
+    "extrapolation_factor": 16.531770771937808
   },
-  "caveat": "pure power law, no irreducible-loss floor: likely an underestimate; only 2 points, the line passes through both exactly"
+  "caveat": "pure power law, no irreducible-loss floor: likely an underestimate"
 }

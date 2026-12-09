@@ -31,7 +31,7 @@ def non_embedding(cfg):
 
 def runs():
     pts = []
-    for d in sorted(glob.glob("runs/train/scale_*")):
+    for d in sorted(p for p in glob.glob("runs/train/scale_*") if os.path.isdir(p)):
         log = [json.loads(l) for l in open(f"{d}/log.jsonl")]
         final = [r for r in log if r.get("final")]
         if not final:

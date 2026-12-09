@@ -1,0 +1,7 @@
+main: 110.1M params on cuda (fp16, compile=True); 4,096 tokens/step = 4x1024x1 accum; 25 steps
+W1208 18:15:33.560000 223 torch/_inductor/utils.py:1731] [0/0] Not enough SMs to use max_autotune_gemm mode
+step     0  loss 10.5910  lr 1.20e-04  norm 17.320  24029 ms  170 tok/s  mfu 0.2%
+step    10  loss 7.9269  lr 5.21e-04  norm 1.500  949 ms  4,315 tok/s  mfu 5.1%
+step    20  loss 8.1084  lr 1.39e-04  norm 0.832  246 ms  16,653 tok/s  mfu 19.8%
+step    24  loss 7.9124  lr 6.33e-05  norm 0.782  242 ms  16,955 tok/s  mfu 20.2%
+BENCH {"config": "main", "B": 4, "T": 1024, "dtype": "fp16", "compile": true, "tok_s": 4087, "peak_mem_gb": 3.98, "mfu": 0.0487}

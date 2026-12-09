@@ -1,0 +1,6 @@
+main: 110.1M params on cuda (fp16, compile=False); 8,192 tokens/step = 8x1024x1 accum; 25 steps
+step     0  loss 10.5476  lr 1.20e-04  norm 13.316  1110 ms  7,377 tok/s  mfu 8.8%
+step    10  loss 7.9755  lr 5.21e-04  norm 0.682  545 ms  15,027 tok/s  mfu 17.9%
+step    20  loss 7.9859  lr 1.39e-04  norm 0.807  552 ms  14,843 tok/s  mfu 17.7%
+step    24  loss 7.9984  lr 6.33e-05  norm 0.717  554 ms  14,792 tok/s  mfu 17.6%
+BENCH {"config": "main", "B": 8, "T": 1024, "dtype": "fp16", "compile": false, "tok_s": 15021, "peak_mem_gb": 9.58, "mfu": 0.1789}
