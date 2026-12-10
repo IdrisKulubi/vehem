@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img" aria-label="Vehem 1.0: a 110M-parameter chat model built from scratch for $20 of GPU time">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1017"/><stop offset="1" stop-color="#151b26"/></linearGradient><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f08a4b" stop-opacity="0.28"/><stop offset="1" stop-color="#f08a4b" stop-opacity="0"/></linearGradient><radialGradient id="glow" cx="0.85" cy="0.1" r="0.6"><stop offset="0" stop-color="#4c9bf0" stop-opacity="0.16"/><stop offset="1" stop-color="#4c9bf0" stop-opacity="0"/></radialGradient></defs>
+<rect width="1200" height="640" rx="28" fill="url(#bg)"/>
+<rect width="1200" height="640" rx="28" fill="url(#glow)"/>
+<text x="64" y="112" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="76" font-weight="800" fill="#f2f2ef" letter-spacing="-2">Vehem <tspan fill="#4c9bf0">1.0</tspan></text>
+<text x="66" y="156" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#9aa3b2" text-anchor="start" >A 110M-parameter chat model, built from scratch:</text>
+<text x="66" y="188" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#9aa3b2" text-anchor="start" >raw web pages → cleaned data → tokenizer → model → chat app.</text>
+<rect x="900" y="56" width="236" height="140" rx="20" fill="#ffffff" fill-opacity="0.04" stroke="#273042"/>
+<text x="1018" y="132" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="64" font-weight="800" fill="#f2f2ef" text-anchor="middle" letter-spacing="-1">$20</text>
+<text x="1018" y="170" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="18" font-weight="500" fill="#9aa3b2" text-anchor="middle" >total GPU cost</text>
+<rect x="64" y="248" width="164" height="178" rx="16" fill="#ffffff" fill-opacity="0.035" stroke="#273042"/>
+<circle cx="86" cy="276" r="11" fill="#4c9bf0" fill-opacity="0.18"/>
+<text x="86" y="281" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#4c9bf0" text-anchor="middle" >1</text>
+<text x="104" y="281" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#9aa3b2" text-anchor="start" letter-spacing="1.5">DATA</text>
+<text x="82" y="340" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="38" font-weight="800" fill="#f2f2ef" text-anchor="start" letter-spacing="-1">2.5B</text>
+<text x="82" y="366" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#4c9bf0" text-anchor="start" >clean tokens</text>
+<text x="82" y="394" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9aa3b2" text-anchor="start" >from 4.1B raw tokens of</text>
+<text x="82" y="412" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9aa3b2" text-anchor="start" >wiki, books, web</text>
+<path d="M229 337.0 l12 0" stroke="#5c6577" stroke-width="2"/>
+<path d="M237 333.0 l5 4 l-5 4" fill="none" stroke="#5c6577" stroke-width="2"/>
+<rect x="243" y="248" width="164" height="178" rx="16" fill="#ffffff" fill-opacity="0.035" stroke="#273042"/>
+<circle cx="265" cy="276" r="11" fill="#4c9bf0" fill-opacity="0.18"/>
+<text x="265" y="281" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#4c9bf0" text-anchor="middle" >2</text>
+<text x="283" y="281" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#9aa3b2" text-anchor="start" letter-spacing="1.5">TOKENIZER</text>
+<text x="261" y="340" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="38" font-weight="800" fill="#f2f2ef" text-anchor="start" letter-spacing="-1">32,768</text>
+<text x="261" y="366" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#4c9bf0" text-anchor="start" >BPE tokens</text>
+<text x="261" y="394" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9aa3b2" text-anchor="start" >byte-level, my own;</text>
+<text x="261" y="412" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9aa3b2" text-anchor="start" >≈ GPT-2 compression</text>
+<path d="M408 337.0 l12 0" stroke="#5c6577" stroke-width="2"/>
+<path d="M416 333.0 l5 4 l-5 4" fill="none" stroke="#5c6577" stroke-width="2"/>
+<rect x="422" y="248" width="164" height="178" rx="16" fill="#ffffff" fill-opacity="0.035" stroke="#273042"/>
+<circle cx="444" cy="276" r="11" fill="#4c9bf0" fill-opacity="0.18"/>
+<text x="444" y="281" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#4c9bf0" text-anchor="middle" >3</text>
+<text x="462" y="281" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#9aa3b2" text-anchor="start" letter-spacing="1.5">MODEL</text>
+<text x="440" y="340" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="38" font-weight="800" fill="#f2f2ef" text-anchor="start" letter-spacing="-1">110M</text>
+<text x="440" y="366" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#4c9bf0" text-anchor="start" >parameters</text>
+<text x="440" y="394" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9aa3b2" text-anchor="start" >Llama-style: RoPE,</text>
+<text x="440" y="412" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9aa3b2" text-anchor="start" >RMSNorm, SwiGLU</text>
+<path d="M587 337.0 l12 0" stroke="#5c6577" stroke-width="2"/>
+<path d="M595 333.0 l5 4 l-5 4" fill="none" stroke="#5c6577" stroke-width="2"/>
+<rect x="601" y="248" width="164" height="178" rx="16" fill="#ffffff" fill-opacity="0.035" stroke="#273042"/>
+<circle cx="623" cy="276" r="11" fill="#4c9bf0" fill-opacity="0.18"/>
+<text x="623" y="281" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#4c9bf0" text-anchor="middle" >4</text>
+<text x="641" y="281" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#9aa3b2" text-anchor="start" letter-spacing="1.5">PRETRAIN</text>
+<text x="619" y="340" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="38" font-weight="800" fill="#f2f2ef" text-anchor="start" letter-spacing="-1">1.5 h</text>
+<text x="619" y="366" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#4c9bf0" text-anchor="start" >on 1× H100</text>
+<text x="619" y="394" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9aa3b2" text-anchor="start" >453k tokens/s,</text>
+<text x="619" y="412" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9aa3b2" text-anchor="start" >4,768 steps</text>
+<path d="M766 337.0 l12 0" stroke="#5c6577" stroke-width="2"/>
+<path d="M774 333.0 l5 4 l-5 4" fill="none" stroke="#5c6577" stroke-width="2"/>
+<rect x="780" y="248" width="164" height="178" rx="16" fill="#ffffff" fill-opacity="0.035" stroke="#273042"/>
+<circle cx="802" cy="276" r="11" fill="#4c9bf0" fill-opacity="0.18"/>
+<text x="802" y="281" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#4c9bf0" text-anchor="middle" >5</text>
+<text x="820" y="281" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#9aa3b2" text-anchor="start" letter-spacing="1.5">EVALUATE</text>
+<text x="798" y="340" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="38" font-weight="800" fill="#f2f2ef" text-anchor="start" letter-spacing="-1">26.7%</text>
+<text x="798" y="366" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#4c9bf0" text-anchor="start" >HellaSwag</text>
+<text x="798" y="394" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9aa3b2" text-anchor="start" >GPT-2 124M: 29.5%</text>
+<text x="798" y="412" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9aa3b2" text-anchor="start" >random: 25%</text>
+<path d="M945 337.0 l12 0" stroke="#5c6577" stroke-width="2"/>
+<path d="M953 333.0 l5 4 l-5 4" fill="none" stroke="#5c6577" stroke-width="2"/>
+<rect x="959" y="248" width="164" height="178" rx="16" fill="#ffffff" fill-opacity="0.035" stroke="#273042"/>
+<circle cx="981" cy="276" r="11" fill="#4c9bf0" fill-opacity="0.18"/>
+<text x="981" y="281" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#4c9bf0" text-anchor="middle" >6</text>
+<text x="999" y="281" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#9aa3b2" text-anchor="start" letter-spacing="1.5">CHAT</text>
+<text x="977" y="340" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="31" font-weight="800" fill="#f2f2ef" text-anchor="start" letter-spacing="-1">31 tok/s</text>
+<text x="977" y="366" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#4c9bf0" text-anchor="start" >on a laptop CPU</text>
+<text x="977" y="394" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9aa3b2" text-anchor="start" >SFT on 102k chats,</text>
+<text x="977" y="412" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9aa3b2" text-anchor="start" >KV cache, streaming</text>
+<rect x="64" y="452" width="700" height="140" rx="16" fill="#ffffff" fill-opacity="0.035" stroke="#273042"/>
+<text x="84" y="482" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#9aa3b2" text-anchor="start" letter-spacing="1.5">VALIDATION LOSS DURING PRETRAINING</text>
+<polygon points="84.0,576 84.0,502.8 111.7,534.1 139.3,547.8 167.0,553.5 194.7,557.0 222.3,559.5 250.0,561.5 277.7,563.2 305.3,564.5 333.0,565.7 360.7,566.8 388.3,567.7 416.0,568.5 443.7,569.2 471.3,569.8 499.0,570.3 526.7,570.7 554.3,571.0 582.0,571.2 583.9,571.2 584.0,571.2 584.0,576" fill="url(#fill)"/>
+<polyline points="84.0,502.8 111.7,534.1 139.3,547.8 167.0,553.5 194.7,557.0 222.3,559.5 250.0,561.5 277.7,563.2 305.3,564.5 333.0,565.7 360.7,566.8 388.3,567.7 416.0,568.5 443.7,569.2 471.3,569.8 499.0,570.3 526.7,570.7 554.3,571.0 582.0,571.2 583.9,571.2 584.0,571.2" fill="none" stroke="#f08a4b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="84" y1="576" x2="584" y2="576" stroke="#273042"/>
+<circle cx="84.0" cy="502.8" r="4.5" fill="#f08a4b"/>
+<circle cx="584.0" cy="571.2" r="5.5" fill="#f08a4b" stroke="#151b26" stroke-width="2"/>
+<text x="96.0" y="507.8181818181818" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#9aa3b2" text-anchor="start" >5.11 at step 250  (started at 10.54)</text>
+<text x="602" y="534" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="38" font-weight="800" fill="#f2f2ef" text-anchor="start" letter-spacing="-1">3.23</text>
+<text x="602" y="558" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#9aa3b2" text-anchor="start" >final val loss</text>
+<text x="602" y="576" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#5c6577" text-anchor="start" >2.5B tokens, 1 epoch</text>
+<rect x="780" y="452" width="356" height="140" rx="16" fill="#ffffff" fill-opacity="0.035" stroke="#273042"/>
+<text x="800" y="482" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#9aa3b2" text-anchor="start" letter-spacing="1.5">ASK IT “WHO ARE YOU?”</text>
+<text x="800" y="518" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="17.5" font-weight="500" fill="#f2f2ef" text-anchor="start" >“I'm Vehem 1.0, a small language</text>
+<text x="800" y="542" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="17.5" font-weight="500" fill="#f2f2ef" text-anchor="start" >model built from scratch by</text>
+<text x="800" y="566" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="17.5" font-weight="500" fill="#f2f2ef" text-anchor="start" >Idris Kulubi.”</text>
+<text x="1136" y="618" font-family="Inter, 'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#5c6577" text-anchor="end" >github.com/IdrisKulubi/vehem  ·  huggingface.co/IdrisKulubi/vehem-1.0</text>
+</svg>
