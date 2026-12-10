@@ -87,14 +87,20 @@ class Attention(nn.Module):
         self.proj.RESIDUAL = True                                   # see GPT._init
         self.dropout = c.dropout
 
-    def forward(self, x, cos, sin):
+    def forward(self, x, cos, sin, cache=None, layer=None):
         B, T, C = x.shape                                # batch, time (tokens), channels
         q, k, v = self.qkv(x).split(C, dim=2)
         # (B, T, C) -> (B, n_head, T, hd): each head works on its own 64-dim slice
         q, k, v = (t.view(B, T, self.n_head, self.hd).transpose(1, 2) for t in (q, k, v))
         q, k = apply_rope(q, cos, sin), apply_rope(k, cos, sin)     # positions enter HERE
+        causal = True
+        if cache is not None:                            # Phase 10: generation with a KV cache
+            k, v = cache.update(layer, k, v)             # past keys/values + this step's
+            if k.size(2) > T:                            # new token(s) after a cached prompt:
+                assert T == 1, "with a filled cache, feed one token at a time"
+                causal = False                           # one query may look at EVERY cached key
         # softmax(q k^T / sqrt(hd)) v with the causal mask - fused (fast, memory-efficient)
-        y = F.scaled_dot_product_attention(q, k, v, is_causal=True,
+        y = F.scaled_dot_product_attention(q, k, v, is_causal=causal,
                                            dropout_p=self.dropout if self.training else 0.0)
         return self.proj(y.transpose(1, 2).contiguous().view(B, T, C))
 
@@ -127,10 +133,28 @@ class Block(nn.Module):
         self.n1, self.attn = RMSNorm(c.d_model), Attention(c)
         self.n2, self.mlp = RMSNorm(c.d_model), SwiGLU(c)
 
-    def forward(self, x, cos, sin):
-        x = x + self.attn(self.n1(x), cos, sin)          # tokens talk to each other
+    def forward(self, x, cos, sin, cache=None, layer=None):
+        x = x + self.attn(self.n1(x), cos, sin, cache, layer)   # tokens talk to each other
         x = x + self.mlp(self.n2(x))                     # each token thinks on its own
         return x
+
+
+class KVCache:
+    """Phase 10: each layer's keys and values for the tokens seen so far.
+    Without it, generating token #500 re-runs the model over all 499 earlier tokens. With it,
+    each step feeds only the NEW token: its query attends to the stored keys/values, and its
+    own key/value is appended. Past tokens' k and v never change (causal attention), so storing
+    them gives exactly the same result, just without recomputing."""
+
+    def __init__(self, n_layer):
+        self.k, self.v, self.pos = [None] * n_layer, [None] * n_layer, 0
+
+    def update(self, layer, k, v):
+        if self.k[layer] is not None:
+            k = torch.cat([self.k[layer], k], dim=2)     # (B, H, T_past + T_new, hd)
+            v = torch.cat([self.v[layer], v], dim=2)
+        self.k[layer], self.v[layer] = k, v
+        return k, v
 
 
 class GPT(nn.Module):
@@ -162,10 +186,17 @@ class GPT(nn.Module):
         elif isinstance(m, nn.Embedding):
             nn.init.normal_(m.weight, mean=0.0, std=0.02)   # small init -> loss starts at ln(V)
 
-    def forward(self, idx, targets=None):
+    def forward(self, idx, targets=None, cache=None):
         x = self.tok_emb(idx)                            # (B, T) ids -> (B, T, d_model)
-        for b in self.blocks:
-            x = b(x, self.cos, self.sin)
+        # RoPE angles for the ABSOLUTE positions of these tokens: 0..T-1 normally, but with a
+        # cache holding P tokens already, the new tokens sit at P..P+T-1 (Phase 10)
+        pos = cache.pos if cache is not None else 0
+        assert pos + idx.size(1) <= self.c.block_size, "past the context length (1,024 tokens)"
+        cos, sin = self.cos[pos:pos + idx.size(1)], self.sin[pos:pos + idx.size(1)]
+        for i, b in enumerate(self.blocks):
+            x = b(x, cos, sin, cache, i)
+        if cache is not None:
+            cache.pos += idx.size(1)
         logits = self.lm_head(self.norm(x))              # (B, T, vocab): a score for every next token
         loss = None
         if targets is not None:
