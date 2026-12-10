@@ -1,0 +1,47 @@
+  val_wikipedia.bin: 16,384/5,900,288 tokens, loss so far 2.8375, 11,546 tok/s, ~8 min left
+  val_wikipedia.bin: 344,064/5,900,288 tokens, loss so far 3.1728, 13,168 tok/s, ~7 min left
+  val_wikipedia.bin: 671,744/5,900,288 tokens, loss so far 3.1332, 13,157 tok/s, ~7 min left
+  val_wikipedia.bin: 999,424/5,900,288 tokens, loss so far 2.8045, 13,134 tok/s, ~6 min left
+  val_wikipedia.bin: 1,327,104/5,900,288 tokens, loss so far 2.8520, 13,111 tok/s, ~6 min left
+  val_wikipedia.bin: 1,654,784/5,900,288 tokens, loss so far 2.9014, 13,094 tok/s, ~5 min left
+  val_wikipedia.bin: 1,982,464/5,900,288 tokens, loss so far 2.9318, 13,079 tok/s, ~5 min left
+  val_wikipedia.bin: 2,310,144/5,900,288 tokens, loss so far 2.9487, 13,067 tok/s, ~5 min left
+  val_wikipedia.bin: 2,637,824/5,900,288 tokens, loss so far 2.9720, 13,058 tok/s, ~4 min left
+  val_wikipedia.bin: 2,965,504/5,900,288 tokens, loss so far 2.9768, 13,052 tok/s, ~4 min left
+  val_wikipedia.bin: 3,293,184/5,900,288 tokens, loss so far 2.9851, 13,049 tok/s, ~3 min left
+  val_wikipedia.bin: 3,620,864/5,900,288 tokens, loss so far 2.9957, 13,048 tok/s, ~3 min left
+  val_wikipedia.bin: 3,948,544/5,900,288 tokens, loss so far 3.0024, 13,048 tok/s, ~2 min left
+  val_wikipedia.bin: 4,276,224/5,900,288 tokens, loss so far 3.0070, 13,047 tok/s, ~2 min left
+  val_wikipedia.bin: 4,603,904/5,900,288 tokens, loss so far 3.0131, 13,046 tok/s, ~2 min left
+  val_wikipedia.bin: 4,931,584/5,900,288 tokens, loss so far 3.0155, 13,044 tok/s, ~1 min left
+  val_wikipedia.bin: 5,259,264/5,900,288 tokens, loss so far 3.0183, 13,043 tok/s, ~1 min left
+  val_wikipedia.bin: 5,586,944/5,900,288 tokens, loss so far 3.0208, 13,037 tok/s, ~0 min left
+  val_wikipedia.bin: 5,900,288/5,900,288 tokens, loss so far 3.0211, 12,997 tok/s, ~0 min left
+val_wikipedia: loss 3.0211  perplexity 20.51  (5,900,288 tokens)
+  val_gutenberg.bin: 16,384/4,126,720 tokens, loss so far 3.8979, 11,864 tok/s, ~6 min left
+  val_gutenberg.bin: 344,064/4,126,720 tokens, loss so far 3.8757, 11,210 tok/s, ~6 min left
+  val_gutenberg.bin: 671,744/4,126,720 tokens, loss so far 3.8224, 10,927 tok/s, ~5 min left
+  val_gutenberg.bin: 999,424/4,126,720 tokens, loss so far 3.7116, 11,038 tok/s, ~5 min left
+  val_gutenberg.bin: 1,327,104/4,126,720 tokens, loss so far 3.5864, 11,067 tok/s, ~4 min left
+  val_gutenberg.bin: 1,654,784/4,126,720 tokens, loss so far 3.5584, 11,045 tok/s, ~4 min left
+  val_gutenberg.bin: 1,982,464/4,126,720 tokens, loss so far 3.5380, 11,050 tok/s, ~3 min left
+  val_gutenberg.bin: 2,310,144/4,126,720 tokens, loss so far 3.5288, 11,056 tok/s, ~3 min left
+  val_gutenberg.bin: 2,637,824/4,126,720 tokens, loss so far 3.5061, 11,065 tok/s, ~2 min left
+  val_gutenberg.bin: 2,965,504/4,126,720 tokens, loss so far 3.4906, 11,066 tok/s, ~2 min left
+  val_gutenberg.bin: 3,293,184/4,126,720 tokens, loss so far 3.4781, 11,059 tok/s, ~1 min left
+  val_gutenberg.bin: 3,620,864/4,126,720 tokens, loss so far 3.4511, 11,054 tok/s, ~1 min left
+  val_gutenberg.bin: 3,948,544/4,126,720 tokens, loss so far 3.4214, 11,046 tok/s, ~0 min left
+val_gutenberg: loss 3.3822  perplexity 29.44  (4,126,720 tokens)
+  val_cc.bin: 16,384/3,018,752 tokens, loss so far 3.4694, 11,094 tok/s, ~5 min left
+  val_cc.bin: 344,064/3,018,752 tokens, loss so far 3.4755, 11,092 tok/s, ~4 min left
+  val_cc.bin: 671,744/3,018,752 tokens, loss so far 3.4543, 11,122 tok/s, ~4 min left
+  val_cc.bin: 999,424/3,018,752 tokens, loss so far 3.4391, 11,184 tok/s, ~3 min left
+  val_cc.bin: 1,327,104/3,018,752 tokens, loss so far 3.4934, 11,421 tok/s, ~2 min left
+  val_cc.bin: 1,654,784/3,018,752 tokens, loss so far 3.5031, 11,667 tok/s, ~2 min left
+  val_cc.bin: 1,982,464/3,018,752 tokens, loss so far 3.4992, 11,843 tok/s, ~1 min left
+  val_cc.bin: 2,310,144/3,018,752 tokens, loss so far 3.4981, 11,970 tok/s, ~1 min left
+  val_cc.bin: 2,637,824/3,018,752 tokens, loss so far 3.4923, 12,060 tok/s, ~1 min left
+  val_cc.bin: 2,965,504/3,018,752 tokens, loss so far 3.4770, 12,144 tok/s, ~0 min left
+val_cc: loss 3.4770  perplexity 32.36  (3,018,752 tokens)
+overall: loss 3.2408  perplexity 25.55  (weighted by 13,046,685 val tokens)
+wrote runs/phase8_val_loss.json

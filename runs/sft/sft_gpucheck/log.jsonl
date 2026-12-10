@@ -1,0 +1,22 @@
+{"step": 0, "val_loss": 2.7197}
+{"step": 0, "epoch": 1, "loss": 2.7004, "lr": 5e-07, "grad_norm": 2.375, "dt": 0.328, "tok_s": 90603, "targets": 24141}
+{"step": 1, "epoch": 1, "loss": 2.6613, "lr": 1e-06, "grad_norm": 2.29, "dt": 0.128, "tok_s": 227202, "targets": 24845}
+{"step": 2, "epoch": 1, "loss": 2.6133, "lr": 1.5e-06, "grad_norm": 2.339, "dt": 0.139, "tok_s": 235404, "targets": 28268}
+{"step": 3, "epoch": 1, "loss": 2.6684, "lr": 2e-06, "grad_norm": 1.956, "dt": 0.127, "tok_s": 227026, "targets": 24839}
+{"step": 4, "epoch": 1, "loss": 2.6488, "lr": 2.5e-06, "grad_norm": 2.971, "dt": 0.06, "tok_s": 201983, "targets": 6333}
+{"step": 5, "epoch": 1, "loss": 2.7646, "lr": 3e-06, "grad_norm": 1.768, "dt": 0.101, "tok_s": 227740, "targets": 20121}
+{"step": 6, "epoch": 1, "loss": 2.6046, "lr": 3.5e-06, "grad_norm": 1.551, "dt": 0.131, "tok_s": 230054, "targets": 23981}
+{"step": 7, "epoch": 1, "loss": 2.6527, "lr": 4e-06, "grad_norm": 1.476, "dt": 0.104, "tok_s": 226661, "targets": 19492}
+{"step": 8, "epoch": 1, "loss": 2.6035, "lr": 4.5e-06, "grad_norm": 1.234, "dt": 0.136, "tok_s": 233293, "targets": 26747}
+{"step": 9, "epoch": 1, "loss": 3.0838, "lr": 5e-06, "grad_norm": 3.811, "dt": 0.032, "tok_s": 174552, "targets": 2698}
+{"step": 10, "epoch": 1, "loss": 2.667, "lr": 5.500000000000001e-06, "grad_norm": 1.233, "dt": 0.105, "tok_s": 230200, "targets": 20899}
+{"step": 11, "epoch": 1, "loss": 2.5341, "lr": 6e-06, "grad_norm": 1.618, "dt": 0.076, "tok_s": 220592, "targets": 11851}
+{"step": 12, "epoch": 1, "loss": 2.6002, "lr": 6.5000000000000004e-06, "grad_norm": 1.216, "dt": 0.12, "tok_s": 232149, "targets": 21279}
+{"step": 13, "epoch": 1, "loss": 2.4651, "lr": 7e-06, "grad_norm": 1.413, "dt": 0.094, "tok_s": 220748, "targets": 16037}
+{"step": 14, "epoch": 1, "loss": 3.0157, "lr": 7.5e-06, "grad_norm": 3.396, "dt": 0.039, "tok_s": 162357, "targets": 2854}
+{"step": 15, "epoch": 1, "loss": 2.78, "lr": 8e-06, "grad_norm": 2.986, "dt": 0.04, "tok_s": 190880, "targets": 3494}
+{"step": 16, "epoch": 1, "loss": 2.6145, "lr": 8.5e-06, "grad_norm": 1.195, "dt": 0.123, "tok_s": 231730, "targets": 24561}
+{"step": 17, "epoch": 1, "loss": 2.5334, "lr": 9e-06, "grad_norm": 1.846, "dt": 0.073, "tok_s": 224456, "targets": 10138}
+{"step": 18, "epoch": 1, "loss": 2.4723, "lr": 9.5e-06, "grad_norm": 1.116, "dt": 0.135, "tok_s": 233538, "targets": 26630}
+{"step": 19, "epoch": 1, "loss": 2.5384, "lr": 1e-05, "grad_norm": 1.464, "dt": 0.087, "tok_s": 225098, "targets": 15206}
+{"step": 20, "val_loss": 2.565}

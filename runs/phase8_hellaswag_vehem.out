@@ -1,0 +1,50 @@
+  500/10,042  acc_norm so far 0.3220  last 500 at 56.09 ex/s  elapsed 0 min  ~3 min left
+  1,000/10,042  acc_norm so far 0.3200  last 500 at 65.23 ex/s  elapsed 0 min  ~2 min left
+  1,500/10,042  acc_norm so far 0.3233  last 500 at 66.98 ex/s  elapsed 0 min  ~2 min left
+  2,000/10,042  acc_norm so far 0.3185  last 500 at 64.95 ex/s  elapsed 1 min  ~2 min left
+  2,500/10,042  acc_norm so far 0.3188  last 500 at 66.74 ex/s  elapsed 1 min  ~2 min left
+  3,000/10,042  acc_norm so far 0.3220  last 500 at 62.90 ex/s  elapsed 1 min  ~2 min left
+  3,500/10,042  acc_norm so far 0.3163  last 500 at 39.60 ex/s  elapsed 1 min  ~3 min left
+  4,000/10,042  acc_norm so far 0.3040  last 500 at 28.22 ex/s  elapsed 1 min  ~4 min left
+  4,500/10,042  acc_norm so far 0.3004  last 500 at 28.14 ex/s  elapsed 2 min  ~3 min left
+  5,000/10,042  acc_norm so far 0.2900  last 500 at 28.11 ex/s  elapsed 2 min  ~3 min left
+  5,500/10,042  acc_norm so far 0.2847  last 500 at 27.54 ex/s  elapsed 2 min  ~3 min left
+  6,000/10,042  acc_norm so far 0.2837  last 500 at 27.47 ex/s  elapsed 2 min  ~2 min left
+  6,500/10,042  acc_norm so far 0.2822  last 500 at 27.59 ex/s  elapsed 3 min  ~2 min left
+  7,000/10,042  acc_norm so far 0.2781  last 500 at 27.32 ex/s  elapsed 3 min  ~2 min left
+  7,500/10,042  acc_norm so far 0.2745  last 500 at 27.42 ex/s  elapsed 3 min  ~2 min left
+  8,000/10,042  acc_norm so far 0.2732  last 500 at 27.25 ex/s  elapsed 4 min  ~1 min left
+  8,500/10,042  acc_norm so far 0.2716  last 500 at 27.43 ex/s  elapsed 4 min  ~1 min left
+  9,000/10,042  acc_norm so far 0.2703  last 500 at 27.14 ex/s  elapsed 4 min  ~1 min left
+  9,500/10,042  acc_norm so far 0.2687  last 500 at 26.95 ex/s  elapsed 5 min  ~0 min left
+  10,000/10,042  acc_norm so far 0.2670  last 500 at 27.21 ex/s  elapsed 5 min  ~0 min left
+  10,042/10,042  acc_norm so far 0.2668  last 42 at 27.78 ex/s  elapsed 5 min  ~0 min left
+{
+  "model": "vehem_step4767",
+  "limit": null,
+  "all": {
+    "n": 10042,
+    "acc_norm": 0.2668,
+    "acc": 0.2685
+  },
+  "unflagged": {
+    "n": 10039,
+    "acc_norm": 0.2669,
+    "acc": 0.2686
+  },
+  "flagged_present": [
+    6604,
+    18139,
+    42286
+  ],
+  "indomain": {
+    "n": 5001,
+    "acc_norm": 0.2643,
+    "acc": 0.2681
+  },
+  "zeroshot": {
+    "n": 5041,
+    "acc_norm": 0.2692,
+    "acc": 0.2688
+  }
+}

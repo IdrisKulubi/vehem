@@ -1,0 +1,28 @@
+{
+  "args": {
+    "name": "sft",
+    "init": "checkpoints/main/ckpt_004767.pt",
+    "epochs": 2,
+    "max_steps": null,
+    "batch": 32,
+    "B": 32,
+    "max_lr": 5e-05,
+    "min_lr_frac": 0.1,
+    "warmup": 100,
+    "weight_decay": 0.1,
+    "grad_clip": 1.0,
+    "eval_every": 500,
+    "no_mask": false,
+    "limit": null,
+    "dtype": "auto",
+    "seed": 0
+  },
+  "init_step": 4767,
+  "device": "cuda",
+  "dtype": "bf16",
+  "train_conversations": 102076,
+  "val_conversations": 2008,
+  "steps_per_epoch": 3190,
+  "max_steps": 6380,
+  "accum": 1
+}

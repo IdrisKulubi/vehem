@@ -1,0 +1,29 @@
+{
+  "model": "vehem_step4767",
+  "limit": null,
+  "all": {
+    "n": 10042,
+    "acc_norm": 0.2668,
+    "acc": 0.2685
+  },
+  "unflagged": {
+    "n": 10039,
+    "acc_norm": 0.2669,
+    "acc": 0.2686
+  },
+  "flagged_present": [
+    6604,
+    18139,
+    42286
+  ],
+  "indomain": {
+    "n": 5001,
+    "acc_norm": 0.2643,
+    "acc": 0.2681
+  },
+  "zeroshot": {
+    "n": 5041,
+    "acc_norm": 0.2692,
+    "acc": 0.2688
+  }
+}

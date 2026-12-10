@@ -1,0 +1,25 @@
+{
+  "model": "gpt2",
+  "limit": 100,
+  "all": {
+    "n": 100,
+    "acc_norm": 0.32,
+    "acc": 0.37
+  },
+  "unflagged": {
+    "n": 100,
+    "acc_norm": 0.32,
+    "acc": 0.37
+  },
+  "flagged_present": [],
+  "indomain": {
+    "n": 48,
+    "acc_norm": 0.4583,
+    "acc": 0.4167
+  },
+  "zeroshot": {
+    "n": 52,
+    "acc_norm": 0.1923,
+    "acc": 0.3269
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "ckpt": "checkpoints/main/ckpt_004767.pt",
+  "step": 4767,
+  "T": 1024,
+  "max_tokens": null,
+  "sets": {
+    "val_wikipedia": {
+      "loss": 3.0211,
+      "ppl": 20.51,
+      "tokens": 5900288,
+      "file_tokens": 5900698
+    },
+    "val_gutenberg": {
+      "loss": 3.3822,
+      "ppl": 29.44,
+      "tokens": 4126720,
+      "file_tokens": 4127092
+    },
+    "val_cc": {
+      "loss": 3.477,
+      "ppl": 32.36,
+      "tokens": 3018752,
+      "file_tokens": 3018895
+    }
+  },
+  "overall": {
+    "loss": 3.2408,
+    "ppl": 25.55,
+    "weighted_by_tokens": 13046685
+  }
+}

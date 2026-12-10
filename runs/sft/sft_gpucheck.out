@@ -1,0 +1,7 @@
+SFT sft_gpucheck: 102,076 chats, 32/step = 32 x 1 accum, 3,190 steps/epoch, 20 steps, LR 5e-05, bf16 on cuda
+step     0  val loss (answers only) 2.7197
+step     0  ep 1  loss 2.7004  lr 5.00e-07  norm 2.38  328 ms  90,603 tok/s
+step    10  ep 1  loss 2.6670  lr 5.50e-06  norm 1.23  105 ms  230,200 tok/s
+step    19  ep 1  loss 2.5384  lr 1.00e-05  norm 1.46  87 ms  225,098 tok/s
+final val loss (answers only) 2.5650
+saved checkpoints/sft_gpucheck/final.pt

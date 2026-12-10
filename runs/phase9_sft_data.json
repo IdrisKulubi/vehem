@@ -1,0 +1,26 @@
+{
+  "train": {
+    "source_rows": 115086,
+    "dropped_code": 11945,
+    "dropped": 2065,
+    "shortened_to_fit": 44515,
+    "identity": 1000,
+    "conversations": 102076,
+    "tokens": 63407581,
+    "target_tokens": 51277225,
+    "mean_len": 621.2,
+    "p95_len": 975
+  },
+  "val": {
+    "source_rows": 24229,
+    "dropped_code": 2590,
+    "dropped": 42,
+    "shortened_to_fit": 859,
+    "identity": 50,
+    "conversations": 2008,
+    "tokens": 1234343,
+    "target_tokens": 997589,
+    "mean_len": 614.7,
+    "p95_len": 974
+  }
+}
